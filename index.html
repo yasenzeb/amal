@@ -2,11 +2,18 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>آمال ❤️</title>
+  <meta name="description" content="صفحة صغيرة فيها سؤال، وكود، وأغنية.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="آمال ❤️">
+  <meta property="og:description" content="صفحة صغيرة فيها سؤال، وكود، وأغنية.">
+  <meta property="og:url" content="https://yasenzeb.github.io/amal/">
+  <meta property="og:image" content="https://yasenzeb.github.io/amal/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&family=Fira+Code:wght@400;500;600&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -43,6 +50,7 @@
     .app-wrapper {
       position: relative;
       z-index: 10;
+      visibility: hidden;
       width: 100%;
       max-width: 440px;
       min-height: 100vh;
@@ -124,10 +132,8 @@
       transition: opacity 0.9s ease, transform 0.9s ease;
     }
 
-    @media (max-width: 480px) {
-      .card-title-line {
-        font-size: 22px;
-      }
+    body.unlocked .app-wrapper {
+      visibility: visible;
     }
 
     .card-title-line.show {
@@ -393,56 +399,37 @@
       padding: 16px 14px;
       display: flex;
       font-family: 'Fira Code', Consolas, monospace;
-      font-size: 13.5px;
-      line-height: 1.65;
+      font-size: 12.5px;
+      line-height: 1.7;
+      overflow: hidden;
+    }
+
+    @media (min-width: 900px) {
+      .code-body {
+        font-size: 14px;
+      }
     }
 
     .line-numbers {
       color: #3f5168;
       user-select: none;
-      padding-right: 14px;
+      padding-right: 10px;
       border-right: 1px solid rgba(255, 255, 255, 0.08);
       text-align: right;
-      width: 24px;
-    }
-
-    .code-toggle {
-      display: none;
-      width: 100%;
-      background: #0a1421;
-      border: none;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      color: #ffb8d1;
-      font-family: 'Cairo', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 12px;
-      min-height: 44px;
-      cursor: pointer;
-    }
-
-    .code-toggle:active {
-      background: #101d2e;
-    }
-
-    @media (max-width: 600px) {
-      .code-toggle {
-        display: block;
-      }
-
-      .code-window.collapsed .code-body {
-        max-height: 104px;
-        overflow: hidden;
-      }
+      width: 26px;
+      flex: 0 0 26px;
+      white-space: pre;
+      line-height: 1.7;
     }
 
     .code-content {
       min-width: 0;
       overflow-x: auto;
-      padding-left: 14px;
+      overflow-y: hidden;
+      padding-left: 12px;
       color: #abb2bf;
-      white-space: pre-wrap;
-      word-break: break-word;
+      white-space: pre;
+      -webkit-overflow-scrolling: touch;
       flex: 1;
     }
 
@@ -572,9 +559,14 @@
 
     .toggle-pwd-btn {
       position: absolute;
-      left: 14px;
+      left: 8px;
       top: 50%;
       transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
       background: none;
       border: none;
       color: rgba(255, 255, 255, 0.6);
@@ -716,7 +708,7 @@
     .q-buttons {
       display: flex;
       flex-direction: row;
-      gap: 16px;
+      gap: 12px;
       justify-content: center;
       align-items: center;
       position: relative;
@@ -753,55 +745,88 @@
     .btn-no {
       position: relative;
       flex: 0 1 130px;
-      font-family: 'Cairo', sans-serif;
       background: rgba(255, 255, 255, 0.14);
       border: 1.5px solid rgba(255, 255, 255, 0.3);
       border-radius: 30px;
       padding: 14px 20px;
-      width: 130px;
+      min-height: 48px;
       color: #fff;
       font-size: 17px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.18s;
-      font-family: inherit;
-      z-index: 2000;
+      transition: background 0.2s ease, transform 0.2s ease;
+      font-family: 'Cairo', sans-serif;
       text-align: center;
+    }
+
+    .btn-no:active {
+      transform: scale(0.97);
+      background: rgba(255, 255, 255, 0.22);
     }
 
     .btn-no:hover {
       background: rgba(255, 255, 255, 0.22);
     }
 
-    @media (max-width: 480px) {
-      .q-buttons {
-        flex-direction: column;
-        gap: 12px;
-      }
+    .q-credit {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      color: #ffb8d1;
+      opacity: 0.8;
+      margin: -16px 0 20px;
+    }
 
-      .btn-yes,
-      .btn-no {
-        flex: 0 0 auto;
-        width: 100%;
-        max-width: 220px;
-      }
+    .q-note {
+      margin-top: 12px;
+      min-height: 22px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #ffd7e4;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .q-note.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Click heart burst particle */
-    @media (min-width: 1000px) {
+    @media (min-width: 900px) {
       .app-wrapper {
         display: grid;
-        grid-template-columns: minmax(0, 420px) minmax(0, 420px);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: center;
         justify-content: center;
-        gap: 26px;
-        max-width: 920px;
-        padding: 24px;
+        gap: 34px;
+        max-width: 1280px;
+        padding: 32px;
       }
 
       .white-card,
       .code-window {
         width: 100%;
+        max-width: 600px;
+      }
+
+      .card-title-line {
+        font-size: 20px;
+      }
+
+      .card-main-title {
+        font-size: 27px;
+      }
+
+      .question-card {
+        max-width: 520px;
+        padding: 40px 34px;
+      }
+
+      .q-title {
+        font-size: 26px;
       }
     }
 
@@ -818,6 +843,17 @@
       .white-card {
         opacity: 1 !important;
         transform: none !important;
+      }
+
+      .mini-heart,
+      .burst-heart,
+      .typing-cursor,
+      .shake-animation {
+        animation: none !important;
+      }
+
+      .burst-heart {
+        display: none !important;
       }
     }
 
@@ -850,8 +886,8 @@
 
   <!-- Top Controls -->
   <div class="top-controls">
-    <button id="btnReplay" class="btn-circle" title="إعادة العرض 🔄">🔄</button>
-    <button id="btnAudio" class="btn-circle" title="كتم/تشغيل الصوت 🎵">🎵</button>
+    <button id="btnReplay" class="btn-circle" type="button" title="إعادة العرض 🔄" aria-label="إعادة العرض">🔄</button>
+    <button id="btnAudio" class="btn-circle" type="button" title="كتم/تشغيل الصوت 🎵" aria-label="كتم الصوت" aria-pressed="true">🎵</button>
   </div>
 
   <!-- Password Screen Overlay -->
@@ -871,7 +907,7 @@
         <span>💖</span>
       </button>
 
-      <div id="errorMsg" class="error-msg">الباسورد مش صح يا آمال، جربي تاني 🥺❤️</div>
+      <div id="errorMsg" class="error-msg" role="alert" aria-live="assertive">الباسورد مش صح يا آمال، جربي تاني 🥺❤️</div>
     </div>
   </div>
 
@@ -880,11 +916,13 @@
     <div class="question-card">
       <span class="q-icon">💌</span>
       <h2 class="q-title">هتجيبي رقم جوجو؟</h2>
+      <p class="q-credit">كاظم الساهر — هل عندك شك؟</p>
       <div class="q-buttons">
         <button id="btnNo" class="btn-yes">آه 😄</button>
+        <button id="btnYes" class="btn-no">لا 😌</button>
       </div>
+      <div class="q-note" id="qNote" role="status" aria-live="polite"></div>
     </div>
-    <button id="btnYes" class="btn-no">لا 😌</button>
   </div>
 
   <!-- Main Content Container -->
@@ -944,7 +982,6 @@
         <div id="lineNumbers" class="line-numbers">1</div>
         <div id="codeContent" class="code-content"><span class="typing-cursor"></span></div>
       </div>
-      <button type="button" id="codeToggle" class="code-toggle" aria-expanded="false" aria-controls="codeBody">شوف الكود</button>
     </section>
 
   </main>
@@ -1137,12 +1174,18 @@
     });
   }
   window.onYouTubeIframeAPIReady = initYTPlayer;
-  (function loadYT() {
+
+  // المشغل بيتحمّل أول مرة بس لما حد يدوس "آه" — مفيش يوتيوب قبل كده
+  function ensureYT() {
+    if (ytState.player) return;
+    if (window.YT && window.YT.Player) { initYTPlayer(); return; }
+    if (document.getElementById('ytApiScript')) return;
     const s = document.createElement('script');
+    s.id = 'ytApiScript';
     s.src = 'https://www.youtube.com/iframe_api';
     s.async = true;
     document.head.appendChild(s);
-  })();
+  }
     const btnAudio = document.getElementById('btnAudio');
     const btnReplay = document.getElementById('btnReplay');
 
@@ -1187,32 +1230,24 @@
     });
 
     function playMusic() {
+      ensureYT();
       bgAudio.currentTime = 74;
       bgAudio.play().then(() => {
         btnAudio.textContent = '🎵';
       }).catch(() => {});
     }
 
-    // نافذة الكود على الموبايل: مقفولة والزرار يفتحها
-    (function initCodeToggle() {
-      const codeWin = document.querySelector('.code-window');
-      const codeToggle = document.getElementById('codeToggle');
-      if (!codeWin || !codeToggle) return;
-      if (window.innerWidth <= 600) codeWin.classList.add('collapsed');
-      codeToggle.addEventListener('click', () => {
-        const collapsed = codeWin.classList.toggle('collapsed');
-        codeToggle.textContent = collapsed ? 'شوف الكود' : 'اقفل الكود';
-        codeToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-      });
-    })();
-
     btnAudio.addEventListener('click', () => {
       if (bgAudio.paused) {
         bgAudio.play();
         btnAudio.textContent = '🎵';
+        btnAudio.setAttribute('aria-pressed', 'true');
+        btnAudio.setAttribute('aria-label', 'كتم الصوت');
       } else {
         bgAudio.pause();
         btnAudio.textContent = '🔇';
+        btnAudio.setAttribute('aria-pressed', 'false');
+        btnAudio.setAttribute('aria-label', 'تشغيل الصوت');
       }
     });
 
@@ -1221,6 +1256,7 @@
     });
 
     function unlockSite() {
+      document.body.classList.add('unlocked');
       lockOverlay.classList.add('hidden');
       showQuestion();
     }
@@ -1233,67 +1269,28 @@
     const btnNo = document.getElementById('btnNo');
 
     let noClickCount = 0;
+    const qNote = document.getElementById('qNote');
+    const noReplies = [
+      'مفيش مشكلة، خدي وقتك 😌',
+      'معلش، السؤال مستني براحته 🙂',
+      'لسه هنا لو غيرتي رأيك 😄'
+    ];
 
     function showQuestion() {
       questionOverlay.classList.add('visible');
-      // Place "آه" button in its default natural position inside the card buttons area
-      placeYesButtonDefault();
     }
 
-    function placeYesButtonDefault() {
-      // الزرار بيقعد في مكانه الطبيعي جوه الكارت
-      btnYes.style.transition = 'none';
-      btnYes.style.transform = '';
-      btnYes.dataset.dx = '0';
-      btnYes.dataset.dy = '0';
-    }
-
-    function runAwayYesButton() {
+    function answerNo() {
       noClickCount++;
-      const btn = btnYes;
-      const btnW = btn.offsetWidth || 130;
-      const btnH = btn.offsetHeight || 50;
-      const curDx = parseFloat(btn.dataset.dx || '0');
-      const curDy = parseFloat(btn.dataset.dy || '0');
-      const rect = btn.getBoundingClientRect();
-      const baseLeft = rect.left - curDx;
-      const baseTop = rect.top - curDy;
-
-      const margin = 16;
-      const minDx = margin - baseLeft;
-      const maxDx = window.innerWidth - margin - btnW - baseLeft;
-      const minDy = margin - baseTop;
-      const maxDy = window.innerHeight - margin - btnH - baseTop;
-
-      let dx = curDx, dy = curDy, attempts = 0;
-      if (maxDx > minDx && maxDy > minDy) {
-        do {
-          dx = minDx + Math.random() * (maxDx - minDx);
-          dy = minDy + Math.random() * (maxDy - minDy);
-          attempts++;
-        } while (Math.hypot(dx - curDx, dy - curDy) < 90 && attempts < 20);
-      }
-
-      btn.style.transition = 'transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-      btn.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)';
-      btn.dataset.dx = dx;
-      btn.dataset.dy = dy;
-
-      if (noClickCount === 1) btn.textContent = 'لا 🏃';
-      else if (noClickCount === 2) btn.textContent = 'لا 😂';
-      else if (noClickCount === 3) btn.textContent = 'مش هتلحقيني 😏';
-      else if (noClickCount === 4) btn.textContent = 'لا ❌';
-      else if (noClickCount >= 5) btn.textContent = '🤣';
+      qNote.textContent = noReplies[Math.min(noClickCount - 1, noReplies.length - 1)];
+      qNote.classList.add('show');
     }
 
-    btnYes.addEventListener('click', runAwayYesButton);
-    btnYes.addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      runAwayYesButton();
-    }, { passive: false });
+    btnYes.addEventListener('click', answerNo);
 
     btnNo.addEventListener('click', () => {
       ytState.allowPlay = true;                 // من هنا بس مسموح بالصوت
+      ensureYT();
       questionOverlay.classList.remove('visible');
       questionOverlay.classList.add('hidden');
       playMusic();
@@ -1412,7 +1409,10 @@
     // Shoot hearts with FIXED pixel coordinates (NO overlapping, NO scrambling)
     function shootHeartsToFormBigHeart() {
       // Sort heart grid from right to left (as in video)
-      const sortedGrid = [...heartGrid].sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fullGrid = [...heartGrid].sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+      // مع تقليل الحركة: نص القلوب بس، عشان الصفحة تفضل خفيفة
+      const sortedGrid = reduceMotion ? fullGrid.filter((_, i) => i % 2 === 0) : fullGrid;
 
       // FIXED spacing in pixels
       const stepX = 18;
