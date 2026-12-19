@@ -787,17 +787,22 @@ img { display: block; max-width: 100%; }
 .audio-host iframe {
   pointer-events: none;
   border: 0;
+  width: 100% !important;
+  height: 100% !important;
 }
 
+/* المشغل مخفي بره الشاشة خالص — مش شفاف جوه الصفحة */
 .audio-host {
   position: fixed;
-  inset-block-end: 0;
-  inset-inline-start: 0;
+  top: 0;
+  left: -10000px;
+  inset-inline-start: auto;
   width: 200px;
   height: 200px;
-  opacity: 0.01;
+  opacity: 0;
+  overflow: hidden;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
 }
 
 /* ---------- حركات الظهور ---------- */
