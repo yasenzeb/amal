@@ -1068,8 +1068,12 @@
 
       btnYes.style.transition = 'none';
       btnYes.style.position = 'fixed';
-      btnYes.style.top = noRect.top + 'px';
-      btnYes.style.left = (noRect.left - 144) + 'px';
+      const btnW = btnYes.offsetWidth || 130;
+      const btnH = btnYes.offsetHeight || 50;
+      const left = Math.max(16, Math.min(noRect.left - btnW - 14, window.innerWidth - btnW - 16));
+      const top = Math.max(16, Math.min(noRect.top, window.innerHeight - btnH - 16));
+      btnYes.style.top = top + 'px';
+      btnYes.style.left = left + 'px';
     }
 
     function runAwayYesButton() {
