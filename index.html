@@ -108,6 +108,24 @@
       transition: transform 0.3s ease;
     }
 
+    .card-title-line {
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #8e24aa;
+      text-align: center;
+      letter-spacing: 0.2px;
+      margin: -2px 0 6px 0;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .card-title-line.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .card-stage {
       position: relative;
       width: 100%;
@@ -738,6 +756,7 @@
 
     <!-- 1. Top White Card (Stickman shooting hearts) -->
     <section class="white-card">
+      <div class="card-title-line" id="cardTitleLine">هل عندك شك؟</div>
       <div class="card-stage">
         
         <!-- Stickman on Left -->
@@ -921,7 +940,7 @@
     const errorMsg = document.getElementById('errorMsg');
     /* ---- الأغنية: مشغل يوتيوب مخفي ---- */
   const YT_VIDEO_ID = 'Mp4mrUoPdyg';           // هل عندك شك — كاظم الساهر (روتانا)
-  const YT_START_SECONDS = 0;                   // من أول الأغنية: "هل عندك شك إنك أحلى وأجمل امرأة في الدنيا"
+  const YT_START_SECONDS = 74;                  // 1:14 — اللي ياسين حدده
   const ytState = { paused: true, ready: false, player: null, wantPlay: false, seekTo: YT_START_SECONDS };
 
   const bgAudio = {
@@ -1021,7 +1040,7 @@
     });
 
     function playMusic() {
-      bgAudio.currentTime = 0;
+      bgAudio.currentTime = 74;
       bgAudio.play().then(() => {
         btnAudio.textContent = '🎵';
       }).catch(() => {});
@@ -1207,6 +1226,7 @@
       stickmanImg.classList.remove('visible');
       biuBubble.classList.remove('pop');
       cardFooterBox.classList.remove('show');
+      document.getElementById('cardTitleLine').classList.remove('show');
 
       // Reset Code Window
       startCodeTyping();
@@ -1227,6 +1247,7 @@
 
       // Step 3: Shooting hearts from finger gun to Big Heart (T = 2.0s)
       animationTimers.push(setTimeout(() => {
+        document.getElementById('cardTitleLine').classList.add('show');
         shootHeartsToFormBigHeart();
       }, 2000));
 
