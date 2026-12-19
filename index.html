@@ -705,7 +705,7 @@
     <div id="lockCard" class="lock-card">
       <div class="lock-icon-box">🔐</div>
       <h2 class="lock-title">مفاجأة لـ آمال 💌</h2>
-      <p class="lock-sub">من فضلكِ اكتبي كلمة السر لفتح المفاجأة 💕</p>
+      <p class="lock-sub">من فضلكِ اكتبي كلمة السر لفتح المفاجأة ✨</p>
       
       <div class="input-group">
         <input type="password" id="pwdInput" class="pwd-input" placeholder="اكتبي الباسورد هنا..." autofocus>
@@ -725,9 +725,9 @@
   <div id="questionOverlay" class="question-overlay">
     <div class="question-card">
       <span class="q-icon">💌</span>
-      <h2 class="q-title">هتفضلي جنبي؟</h2>
+      <h2 class="q-title">هتجيبي رقم جوجو؟</h2>
       <div class="q-buttons">
-        <button id="btnNo" class="btn-yes">آه ❤️</button>
+        <button id="btnNo" class="btn-yes">آه 😄</button>
       </div>
     </div>
     <button id="btnYes" class="btn-no">لا 😌</button>
@@ -770,8 +770,8 @@
 
       <!-- Text underneath the heart in top card -->
       <div id="cardFooterBox" class="card-footer-box">
-        <div class="card-main-title">Amal ❤️</div>
-        <div class="card-sub-title">أحلى حاجة حصلتلي ❤️</div>
+        <div class="card-main-title">Amal 🎁</div>
+        <div class="card-sub-title">الصفحة دي ليكي 😄</div>
       </div>
     </section>
 
@@ -792,7 +792,7 @@
     </section>
 
   </main>
-  <!-- الأغنية: هل عندك شك — كاظم الساهر (يوتيوب مخفي، بتبدأ من 2:17) -->
+  <!-- الأغنية: هل عندك شك — كاظم الساهر (يوتيوب مخفي، من أول الأغنية) -->
   <div id="ytHost" aria-hidden="true" style="position:fixed;left:-10000px;top:0;width:200px;height:200px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1;"></div>
 
   <!-- Reusable SVG Heart Template -->
@@ -921,7 +921,7 @@
     const errorMsg = document.getElementById('errorMsg');
     /* ---- الأغنية: مشغل يوتيوب مخفي ---- */
   const YT_VIDEO_ID = 'Mp4mrUoPdyg';           // هل عندك شك — كاظم الساهر (روتانا)
-  const YT_START_SECONDS = 137;                 // 2:17 — "أيتها الوردة والريحانة"
+  const YT_START_SECONDS = 0;                   // من أول الأغنية: "هل عندك شك إنك أحلى وأجمل امرأة في الدنيا"
   const ytState = { paused: true, ready: false, player: null, wantPlay: false, seekTo: YT_START_SECONDS };
 
   const bgAudio = {
@@ -1021,7 +1021,7 @@
     });
 
     function playMusic() {
-      bgAudio.currentTime = 137;
+      bgAudio.currentTime = 0;
       bgAudio.play().then(() => {
         btnAudio.textContent = '🎵';
       }).catch(() => {});
@@ -1295,29 +1295,29 @@
       { text: " {\n  ", class: "syn-punct" },
       { text: "position", class: "syn-prop" },
       { text: ": ", class: "syn-punct" },
-      { text: "in_my_heart", class: "syn-num" },
+      { text: "top_secret", class: "syn-num" },
       { text: ";\n  ", class: "syn-punct" },
       { text: "status", class: "syn-prop" },
       { text: ": ", class: "syn-punct" },
-      { text: '"loved ❤️"', class: "syn-str" },
+      { text: '"surprised 🎁"', class: "syn-str" },
       { text: ";\n  ", class: "syn-punct" },
       { text: "message", class: "syn-prop" },
       { text: ": ", class: "syn-punct" },
-      { text: '"you are my favourite ❤️"', class: "syn-str" },
+      { text: '"you found the surprise 🎁"', class: "syn-str" },
       { text: ";\n  ", class: "syn-punct" },
       { text: "note", class: "syn-prop" },
       { text: ": ", class: "syn-punct" },
-      { text: '"أحلى آمال في الدنيا ❤️"', class: "syn-str" },
+      { text: '"خدي وقتك في اللف 😄"', class: "syn-str" },
       { text: ";\n  ", class: "syn-punct" },
-      { text: "promise", class: "syn-prop" },
+      { text: "next", class: "syn-prop" },
       { text: ": ", class: "syn-punct" },
-      { text: '"هفضل جنبك على طول ❤️"', class: "syn-str" },
+      { text: '"في مفاجأة تانية قريب 😄"', class: "syn-str" },
       { text: ";\n  ", class: "syn-punct" },
-      { text: "love", class: "syn-prop" },
+      { text: "score", class: "syn-prop" },
       { text: ": ", class: "syn-punct" },
       { text: "1000000%", class: "syn-num" },
       { text: ";\n  ", class: "syn-punct" },
-      { text: "always", class: "syn-prop" },
+      { text: "surprise", class: "syn-prop" },
       { text: ": ", class: "syn-punct" },
       { text: "true", class: "syn-bool" },
       { text: ";\n", class: "syn-punct" },
