@@ -941,7 +941,7 @@
     /* ---- الأغنية: مشغل يوتيوب مخفي ---- */
   const YT_VIDEO_ID = 'Mp4mrUoPdyg';           // هل عندك شك — كاظم الساهر (روتانا)
   const YT_START_SECONDS = 74;                  // 1:14 — اللي ياسين حدده
-  const ytState = { paused: true, ready: false, player: null, wantPlay: false, seekTo: YT_START_SECONDS };
+  const ytState = { paused: true, ready: false, player: null, wantPlay: false, allowPlay: false, seekTo: YT_START_SECONDS };
 
   const bgAudio = {
     get paused() { return ytState.paused; },
@@ -952,8 +952,11 @@
       }
     },
     play() {
+      if (!ytState.allowPlay) return Promise.resolve();   // مفيش تشغيل غير بعد زرار "آه"
       ytState.wantPlay = true;
       if (ytState.ready && ytState.player && ytState.player.playVideo) {
+        try { ytState.player.unMute(); } catch (e) {}
+        try { ytState.player.setVolume(60); } catch (e) {}
         try { ytState.player.playVideo(); } catch (e) {}
       }
       return Promise.resolve();
@@ -978,8 +981,15 @@
       events: {
         onReady: function (e) {
           ytState.ready = true;
-          try { e.target.setVolume(60); } catch (err) {}
           try { e.target.seekTo(ytState.seekTo, true); } catch (err) {}
+          if (!ytState.allowPlay) {
+            // لحد ما حد يدوس "آه": مكتوم وواقف
+            try { e.target.mute(); } catch (err) {}
+            try { e.target.pauseVideo(); } catch (err) {}
+            return;
+          }
+          try { e.target.unMute(); } catch (err) {}
+          try { e.target.setVolume(60); } catch (err) {}
           if (ytState.wantPlay) { try { e.target.playVideo(); } catch (err) {} }
         },
         onStateChange: function (e) {
@@ -1145,6 +1155,7 @@
     }, { passive: false });
 
     btnNo.addEventListener('click', () => {
+      ytState.allowPlay = true;                 // من هنا بس مسموح بالصوت
       questionOverlay.classList.remove('visible');
       questionOverlay.classList.add('hidden');
       playMusic();
