@@ -6,7 +6,7 @@
   <title>آمال ❤️</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fira+Code:wght@400;500;600&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&family=Fira+Code:wght@400;500;600&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -65,14 +65,14 @@
     }
 
     .btn-circle {
-      width: 42px;
-      height: 42px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.3);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       color: #fff;
-      font-size: 18px;
+      font-size: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -94,10 +94,13 @@
        1. Top Animation Card (White Card from the Video)
        ======================================================= */
     .white-card {
-      width: 100%;
+      width: min(100% - 32px, 420px);
+      opacity: 0;
+      transform: scale(0.96);
+      transition: opacity 0.5s ease, transform 0.5s ease;
       background: #ffffff;
       border-radius: 28px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 35px rgba(230, 30, 80, 0.25);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(230, 30, 80, 0.2);
       padding: 20px 14px 18px 14px;
       position: relative;
       overflow: hidden;
@@ -121,9 +124,20 @@
       transition: opacity 0.9s ease, transform 0.9s ease;
     }
 
+    @media (max-width: 480px) {
+      .card-title-line {
+        font-size: 22px;
+      }
+    }
+
     .card-title-line.show {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    .white-card.in {
+      opacity: 1;
+      transform: scale(1);
     }
 
     .card-stage {
@@ -228,13 +242,38 @@
     }
 
     /* Hearts Field with Fixed Mathematical Dimensions */
-    .hearts-field {
+    .hearts-scale {
       position: absolute;
       left: 122px;
       top: 10px;
       width: 236px;
       height: 178px;
+      max-width: 100%;
+      transform-origin: top right;
+      overflow: hidden;
+    }
+
+    .hearts-field {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 236px;
+      height: 178px;
       transform-origin: center center;
+    }
+
+    @media (max-width: 460px) {
+      .hearts-scale {
+        left: auto;
+        right: 0;
+        transform: scale(0.86);
+      }
+    }
+
+    @media (max-width: 380px) {
+      .hearts-scale {
+        transform: scale(0.78);
+      }
     }
 
     .hearts-field.pulsing {
@@ -281,7 +320,8 @@
     }
 
     .card-main-title {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
       font-size: 20px;
       font-weight: 700;
       color: #d81b60;
@@ -292,10 +332,10 @@
     }
 
     .card-sub-title {
-      font-family: 'Cairo', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      color: #8e24aa;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: #d81b60;
       margin-top: 2px;
       opacity: 0.9;
     }
@@ -309,11 +349,11 @@
        2. Bottom Code Window (Style.css from the Video)
        ======================================================= */
     .code-window {
-      width: 100%;
+      width: min(100% - 32px, 420px);
       background: #0d1726;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 18px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
       overflow: hidden;
       direction: ltr; /* Code is LTR */
     }
@@ -366,7 +406,39 @@
       width: 24px;
     }
 
+    .code-toggle {
+      display: none;
+      width: 100%;
+      background: #0a1421;
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: #ffb8d1;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .code-toggle:active {
+      background: #101d2e;
+    }
+
+    @media (max-width: 600px) {
+      .code-toggle {
+        display: block;
+      }
+
+      .code-window.collapsed .code-body {
+        max-height: 104px;
+        overflow: hidden;
+      }
+    }
+
     .code-content {
+      min-width: 0;
+      overflow-x: auto;
       padding-left: 14px;
       color: #abb2bf;
       white-space: pre-wrap;
@@ -422,10 +494,10 @@
     .lock-card {
       width: 100%;
       max-width: 370px;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 28px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 42, 109, 0.25);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), 0 0 32px rgba(255, 42, 109, 0.2);
       padding: 38px 24px 32px 24px;
       text-align: center;
       position: relative;
@@ -443,11 +515,13 @@
       align-items: center;
       justify-content: center;
       font-size: 34px;
-      box-shadow: 0 10px 25px rgba(255, 42, 109, 0.35);
+      box-shadow: 0 8px 20px rgba(255, 42, 109, 0.28);
       animation: heartbeat 2s infinite;
     }
 
     .lock-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
       font-size: 24px;
       font-weight: 800;
       color: #fff;
@@ -456,6 +530,8 @@
     }
 
     .lock-sub {
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 500;
       font-size: 14.5px;
       color: #ffb8d1;
       margin-bottom: 24px;
@@ -508,6 +584,8 @@
 
     .btn-login {
       width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
       background: linear-gradient(135deg, #ff2a6d 0%, #ff5e98 100%);
       border: none;
       border-radius: 30px;
@@ -516,7 +594,7 @@
       font-size: 17px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 25px rgba(255, 42, 109, 0.5);
+      box-shadow: 0 6px 20px rgba(255, 42, 109, 0.4);
       transition: all 0.25s ease;
       font-family: inherit;
       display: flex;
@@ -535,6 +613,7 @@
     }
 
     .error-msg {
+      font-family: 'Tajawal', sans-serif;
       margin-top: 14px;
       color: #ff6b8b;
       font-size: 14px;
@@ -599,10 +678,10 @@
     .question-card {
       width: 100%;
       max-width: 370px;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 28px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 42, 109, 0.25);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), 0 0 32px rgba(255, 42, 109, 0.2);
       padding: 40px 24px 36px 24px;
       text-align: center;
     }
@@ -615,6 +694,8 @@
     }
 
     .q-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
       font-size: 26px;
       font-weight: 800;
       color: #fff;
@@ -624,6 +705,8 @@
     }
 
     .q-sub {
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 500;
       font-size: 15px;
       color: #ffb8d1;
       margin-bottom: 32px;
@@ -632,15 +715,19 @@
 
     .q-buttons {
       display: flex;
-      gap: 14px;
+      flex-direction: row;
+      gap: 16px;
       justify-content: center;
+      align-items: center;
       position: relative;
       min-height: 56px;
     }
 
     .btn-yes {
-      flex: 1;
-      max-width: 140px;
+      flex: 0 1 150px;
+      max-width: 150px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
       background: linear-gradient(135deg, #ff2a6d 0%, #ff5e98 100%);
       border: none;
       border-radius: 30px;
@@ -649,7 +736,7 @@
       font-size: 17px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 25px rgba(255, 42, 109, 0.5);
+      box-shadow: 0 6px 20px rgba(255, 42, 109, 0.4);
       transition: all 0.25s ease;
       font-family: inherit;
     }
@@ -664,7 +751,9 @@
     }
 
     .btn-no {
-      position: fixed;
+      position: relative;
+      flex: 0 1 130px;
+      font-family: 'Cairo', sans-serif;
       background: rgba(255, 255, 255, 0.14);
       border: 1.5px solid rgba(255, 255, 255, 0.3);
       border-radius: 30px;
@@ -684,7 +773,54 @@
       background: rgba(255, 255, 255, 0.22);
     }
 
+    @media (max-width: 480px) {
+      .q-buttons {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .btn-yes,
+      .btn-no {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 220px;
+      }
+    }
+
     /* Click heart burst particle */
+    @media (min-width: 1000px) {
+      .app-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 420px) minmax(0, 420px);
+        align-items: center;
+        justify-content: center;
+        gap: 26px;
+        max-width: 920px;
+        padding: 24px;
+      }
+
+      .white-card,
+      .code-window {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .white-card {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
     .burst-heart {
       position: fixed;
       pointer-events: none;
@@ -784,7 +920,7 @@
         </div>
 
         <!-- Hearts Area on Right with fixed positioning -->
-        <div id="heartsField" class="hearts-field"></div>
+        <div class="hearts-scale"><div id="heartsField" class="hearts-field"></div></div>
       </div>
 
       <!-- Text underneath the heart in top card -->
@@ -804,10 +940,11 @@
         </div>
         <div class="code-title">Style.css</div>
       </div>
-      <div class="code-body">
+      <div class="code-body" id="codeBody">
         <div id="lineNumbers" class="line-numbers">1</div>
         <div id="codeContent" class="code-content"><span class="typing-cursor"></span></div>
       </div>
+      <button type="button" id="codeToggle" class="code-toggle" aria-expanded="false" aria-controls="codeBody">شوف الكود</button>
     </section>
 
   </main>
@@ -1056,6 +1193,19 @@
       }).catch(() => {});
     }
 
+    // نافذة الكود على الموبايل: مقفولة والزرار يفتحها
+    (function initCodeToggle() {
+      const codeWin = document.querySelector('.code-window');
+      const codeToggle = document.getElementById('codeToggle');
+      if (!codeWin || !codeToggle) return;
+      if (window.innerWidth <= 600) codeWin.classList.add('collapsed');
+      codeToggle.addEventListener('click', () => {
+        const collapsed = codeWin.classList.toggle('collapsed');
+        codeToggle.textContent = collapsed ? 'شوف الكود' : 'اقفل الكود';
+        codeToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      });
+    })();
+
     btnAudio.addEventListener('click', () => {
       if (bgAudio.paused) {
         bgAudio.play();
@@ -1091,18 +1241,11 @@
     }
 
     function placeYesButtonDefault() {
-      // Position "آه" button initially inside the card, to the left of "لا"
-      const btnNoEl = document.getElementById('btnNo');
-      const noRect = btnNoEl.getBoundingClientRect();
-
+      // الزرار بيقعد في مكانه الطبيعي جوه الكارت
       btnYes.style.transition = 'none';
-      btnYes.style.position = 'fixed';
-      const btnW = btnYes.offsetWidth || 130;
-      const btnH = btnYes.offsetHeight || 50;
-      const left = Math.max(16, Math.min(noRect.left - btnW - 14, window.innerWidth - btnW - 16));
-      const top = Math.max(16, Math.min(noRect.top, window.innerHeight - btnH - 16));
-      btnYes.style.top = top + 'px';
-      btnYes.style.left = left + 'px';
+      btnYes.style.transform = '';
+      btnYes.dataset.dx = '0';
+      btnYes.dataset.dy = '0';
     }
 
     function runAwayYesButton() {
@@ -1110,42 +1253,37 @@
       const btn = btnYes;
       const btnW = btn.offsetWidth || 130;
       const btnH = btn.offsetHeight || 50;
+      const curDx = parseFloat(btn.dataset.dx || '0');
+      const curDy = parseFloat(btn.dataset.dy || '0');
+      const rect = btn.getBoundingClientRect();
+      const baseLeft = rect.left - curDx;
+      const baseTop = rect.top - curDy;
 
-      // Safe margins from screen edges
-      const margin = 20;
-      const maxX = window.innerWidth - btnW - margin;
-      const maxY = window.innerHeight - btnH - margin;
+      const margin = 16;
+      const minDx = margin - baseLeft;
+      const maxDx = window.innerWidth - margin - btnW - baseLeft;
+      const minDy = margin - baseTop;
+      const maxDy = window.innerHeight - margin - btnH - baseTop;
 
-      // Pick random position far from current
-      const currentX = parseFloat(btn.style.left) || 200;
-      const currentY = parseFloat(btn.style.top) || 300;
+      let dx = curDx, dy = curDy, attempts = 0;
+      if (maxDx > minDx && maxDy > minDy) {
+        do {
+          dx = minDx + Math.random() * (maxDx - minDx);
+          dy = minDy + Math.random() * (maxDy - minDy);
+          attempts++;
+        } while (Math.hypot(dx - curDx, dy - curDy) < 90 && attempts < 20);
+      }
 
-      let newX, newY, attempts = 0;
-      do {
-        newX = margin + Math.random() * maxX;
-        newY = margin + Math.random() * maxY;
-        attempts++;
-      } while (
-        Math.abs(newX - currentX) < 100 &&
-        Math.abs(newY - currentY) < 100 &&
-        attempts < 20
-      );
+      btn.style.transition = 'transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+      btn.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)';
+      btn.dataset.dx = dx;
+      btn.dataset.dy = dy;
 
-      btn.style.transition = 'top 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), left 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-      btn.style.top = newY + 'px';
-      btn.style.left = newX + 'px';
-
-      // Fun emoji update every few clicks
       if (noClickCount === 1) btn.textContent = 'لا 🏃';
       else if (noClickCount === 2) btn.textContent = 'لا 😂';
       else if (noClickCount === 3) btn.textContent = 'مش هتلحقيني 😏';
       else if (noClickCount === 4) btn.textContent = 'لا ❌';
-      else if (noClickCount >= 5) {
-        btn.textContent = '🤣';
-        // Shrink progressively so it's even harder to catch
-        const scale = Math.max(0.5, 1 - (noClickCount - 4) * 0.08);
-        btn.style.transform = `scale(${scale})`;
-      }
+      else if (noClickCount >= 5) btn.textContent = '🤣';
     }
 
     btnYes.addEventListener('click', runAwayYesButton);
@@ -1225,6 +1363,8 @@
 
     function startPresentation() {
       clearTimers();
+      const whiteCardEl = document.querySelector('.white-card');
+      if (whiteCardEl) whiteCardEl.classList.add('in');
       heartsField.innerHTML = '';
       heartsField.classList.remove('pulsing');
       heartElements = [];
