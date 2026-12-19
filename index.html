@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF3EA">
+<meta name="robots" content="noindex">
+<title>آمال</title>
+<meta name="description" content="صفحة صغيرة لآمال.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAF3EA'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23B96A4B'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- شاشة الباسورد -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <span class="gate-ornament" aria-hidden="true"></span>
+    <h1 class="gate-title" id="gateTitle">آمال</h1>
+    <p class="gate-sub" id="gateSub">اكتب الباسورد عشان تفتح.</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <label class="sr-only" for="gateInput">الباسورد</label>
+      <input class="gate-input" id="gateInput" type="password" inputmode="text" autocapitalize="none" spellcheck="false" placeholder="الباسورد">
+      <button class="gate-btn" id="gateBtn" type="submit">افتح</button>
+    </form>
+    <p class="gate-error" id="gateError" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<button id="musicBtn" class="music-btn" type="button" aria-pressed="false" aria-label="تشغيل الأغنية" hidden>
+  <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="music-label" id="musicLabel">الأغنية</span>
+</button>
+
+<main id="page">
+
+  <section class="hero" id="hero">
+    <div class="hero-halo" aria-hidden="true"></div>
+    <div class="blob blob-a" data-parallax="0.10" aria-hidden="true"></div>
+    <div class="blob blob-b" data-parallax="-0.07" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <p class="eyebrow" data-reveal id="heroEyebrow"></p>
+      <h1 class="hero-name" data-reveal id="heroName"></h1>
+      <span class="hero-rule" data-reveal aria-hidden="true"></span>
+      <p class="hero-line" data-reveal data-words id="heroLine"></p>
+      <a class="scroll-cue" data-reveal href="#counter" aria-label="انزل تحت">
+        <span class="cue-arrow" aria-hidden="true"></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="counter" id="counter">
+    <div class="counter-inner">
+      <p class="section-kicker" data-reveal id="counterLabel"></p>
+      <p class="counter-figure" data-reveal>
+        <span class="counter-number" id="counterNumber">0</span>
+        <span class="counter-unit" id="counterUnit"></span>
+      </p>
+      <span class="counter-line" data-reveal aria-hidden="true"></span>
+      <p class="counter-note" data-reveal id="counterNote"></p>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <header class="section-head">
+      <span class="section-ico" data-reveal aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.7a2 2 0 0 0 1.6-.8l.7-.9A2 2 0 0 1 11.1 3h1.8a2 2 0 0 1 1.6.8l.7.9a2 2 0 0 0 1.6.8h1.7A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg>
+      </span>
+      <h2 class="section-title" data-reveal data-words id="galleryTitle"></h2>
+    </header>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <section class="notes" id="notes">
+    <header class="section-head">
+      <span class="section-ico" data-reveal aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H5.5A1.5 1.5 0 0 0 4 8.5v4A1.5 1.5 0 0 0 5.5 14H8v2.2c0 .7-.5 1.3-1.2 1.5"/><path d="M19 7h-3.5A1.5 1.5 0 0 0 14 8.5v4A1.5 1.5 0 0 0 15.5 14H18v2.2c0 .7-.5 1.3-1.2 1.5"/></svg>
+      </span>
+      <h2 class="section-title" data-reveal data-words id="messagesTitle"></h2>
+    </header>
+    <div class="notes-list" id="messagesList"></div>
+  </section>
+
+  <section class="closing" id="closing">
+    <div class="closing-glow" aria-hidden="true"></div>
+    <div class="closing-inner">
+      <span class="closing-mark" data-reveal aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7c0 5-7 9.3-7 9.3z"/></svg>
+      </span>
+      <p class="closing-line" data-reveal data-words id="closingLine"></p>
+      <button class="closing-btn" data-reveal id="closingBtn" type="button" aria-expanded="false" aria-controls="closingNote"></button>
+      <div class="closing-note" id="closingNote">
+        <p id="closingNoteText"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" aria-hidden="true"><span></span></footer>
+
+<div class="audio-host" id="audioHost" aria-hidden="true"></div>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
